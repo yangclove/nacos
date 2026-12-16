@@ -89,6 +89,7 @@
     
     <properties>
         <revision>2.4.3</revision>
+        <nacos.server.main-class>com.alibaba.nacos.Nacos</nacos.server.main-class>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <!-- Compiler settings properties -->
@@ -463,6 +464,15 @@
     </build>
     
     <profiles>
+        <profile>
+            <id>aksk</id>
+            <properties>
+                <!-- Compile against the Java 8 API, including the original java.nio.Buffer signatures. -->
+                <maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
+                <maven.compiler.release>8</maven.compiler.release>
+                <nacos.server.main-class>com.alibaba.nacos.AkskNacos</nacos.server.main-class>
+            </properties>
+        </profile>
         <profile>
             <id>jdk8</id>
             <activation>
